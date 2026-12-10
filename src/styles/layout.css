@@ -1,0 +1,117 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+/* ------------------------------- الهيدر ------------------------------- */
+.app__header {
+  background: var(--surface);
+  border-block-end: 1px solid var(--line);
+}
+
+.app__header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 11px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand__name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.brand__sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ------------------------------ المحتوى ------------------------------ */
+.app__main {
+  flex: 1;
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.app__footer {
+  position: sticky;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.96);
+  border-block-start: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+
+/* --------------------------- عنوان الصفحة --------------------------- */
+.page-head {
+  margin-block-end: var(--space-5);
+}
+
+.page-head__kicker {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.page-head__title {
+  margin-block: var(--space-1);
+  font-size: 25px;
+}
+
+.page-head__en {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.page-head__intro {
+  margin-block-start: var(--space-2);
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+@media (min-width: 720px) {
+  .page-head__title {
+    font-size: 29px;
+  }
+
+  .app__main {
+    padding-block: var(--space-6) var(--space-7);
+  }
+}

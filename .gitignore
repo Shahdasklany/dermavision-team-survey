@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+npm-debug.log*
+
+# أسرار البيئة: .env.example بس هو اللي بيتكمّت
+.env
+.env.*
+!.env.example
