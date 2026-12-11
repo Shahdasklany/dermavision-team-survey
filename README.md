@@ -1,220 +1,152 @@
-# DermaVision – استبيان رؤية الفريق
+# DermaVision – Team Vision & Feature Alignment Survey
 
-واجهة الاستبيان الداخلي لفريق مشروع التخرّج: React + Vite + JavaScript + CSS،
-عربي مصري بواجهة RTL كاملة، متوافقة مع الموبايل والديسكتوب.
+A team alignment survey created to help the DermaVision graduation project team collect opinions, discuss project direction, and agree on features, priorities, and implementation decisions.
 
-**Stage 1:** الواجهة والتنقل والتحقق من الإجابات وشاشة المراجعة.
-**Stage 2:** إرسال الإجابات على Formspree (رسالة نجاح، رسالة خطأ، ومنع الإرسال المكرر).
-**مش موجود:** أي نشر (deploy)، وأي حساب على Formspree نفسه (الـendpoint بتاعك إنت).
+## 🌐 Live Demo
 
----
+**[Open DermaVision Team Survey](https://dermavision-team-survey.vercel.app/)**
 
-## التشغيل
+## 📌 Project Overview
+
+This is an internal survey website developed for the DermaVision graduation project team.
+
+It allows team members to answer a structured questionnaire about the project's vision, MVP scope, user journey, AI assessment, monitoring features, UI/UX, and technical considerations.
+
+The survey contains **44 questions** organized into **6 sections**.
+
+## 🛠️ Technologies Used
+
+- React
+- Vite
+- JavaScript
+- CSS
+- Formspree – form submission and email notifications
+- Git & GitHub
+- Vercel – deployment and hosting
+
+## ✨ Main Features
+
+- Responsive interface for desktop and mobile.
+- Right-to-left (RTL) layout supporting Egyptian Arabic.
+- Six organized survey sections.
+- Question navigation and input validation.
+- Review answers before submission.
+- Form submission through Formspree.
+- Submission success and error feedback.
+- Prevention of duplicate submissions.
+- Email notifications containing submitted answers.
+
+## 📋 Survey Structure
+
+The questionnaire covers:
+
+- Project vision and target users.
+- MVP scope and priorities.
+- User journey and application features.
+- AI inputs, outputs, and assessment.
+- Monitoring, history, and reports.
+- UI/UX and technical considerations.
+
+## 🚀 Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Shahdasklany/dermavision-team-survey.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd dermavision-team-survey
+```
+
+### 3. Install dependencies
 
 ```bash
 npm install
-npm run dev      # http://127.0.0.1:5173
 ```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/YOUR_FORM_ID
+```
+
+Replace the example endpoint with your own Formspree endpoint.
+
+### 5. Start the development server
 
 ```bash
-npm run build    # يطلع مجلد dist
-npm run preview  # يعرض نسخة الـbuild
+npm run dev
 ```
 
-مجلد `dist` بيتبني بمسارات نسبية (`base: './'`)، يعني تقدر تفتح
-`dist/index.html` مباشرة من غير سيرفر.
-
----
-
-## هيكل المشروع
-
-```
-team-survey/
-├── index.html                  صفحة HTML الأساسية (lang="ar" dir="rtl")
-├── .env.example                مكان VITE_FORMSPREE_ENDPOINT (انسخه لـ.env)
-├── vite.config.js
-├── package.json
-├── public/
-│   └── favicon.svg
-└── src/
-    ├── main.jsx                نقطة البداية + HashRouter + الخطوط
-    ├── App.jsx                 المسارات (Routes)
-    ├── data/
-    │   ├── surveyData.js       ← محتوى الاستبيان: الأقسام والـ44 سؤال
-    │   ├── steps.js            ترتيب خطوات الاستبيان (بياناتك ← 6 أقسام ← المراجعة)
-    │   └── questionTypes.js    أنواع الأسئلة + أدوات الاختيارات
-    ├── services/
-    │   └── formspree.js        ← بناء جسم الطلب + إرساله على Formspree
-    ├── state/
-    │   ├── SurveyContext.jsx   حالة الاستبيان (Context + Reducer)
-    │   ├── surveyReducer.js
-    │   ├── answers.js          الإجابة الفعلية + هل السؤال اتجاوب + تقدم القسم
-    │   ├── validation.js       قواعد التحقق من البيانات والإجابات
-    │   ├── storage.js          حفظ مسودة على جهاز المستخدم
-    │   └── format.js           أرقام عربية + تنسيق الإجابات + صيغ الجمع
-    ├── pages/
-    │   ├── WelcomePage.jsx     صفحة الترحيب والهدف من الاستبيان
-    │   ├── RespondentPage.jsx  الاسم + الدور في الفريق
-    │   ├── SectionPage.jsx     صفحة قسم (أسئلة + تنقل)
-    │   └── ReviewPage.jsx      شاشة المراجعة النهائية
-    ├── components/
-    │   ├── AppShell.jsx        الهيدر + شريط التقدم + شريط التنقل
-    │   ├── ProgressIndicator.jsx
-    │   ├── StepNav.jsx         السابق / التالي
-    │   ├── Question.jsx        ← مكوّن السؤال القابل لإعادة الاستخدام
-    │   ├── questions/          SingleChoice, MultipleChoice, OrderingInput,
-    │   │                       ShortText, LongText
-    │   ├── SubmitPanel.jsx     بطاقة الإرسال: نجاح / خطأ / جاري الإرسال
-    │   ├── Button.jsx, FieldError.jsx, EmptyState.jsx, BidiText.jsx
-    ├── styles/
-    │   ├── tokens.css          الألوان والمسافات والخطوط
-    │   ├── base.css            إعادة الضبط والخطوط الأساسية
-    │   ├── layout.css          الهيكل العام وعنوان الصفحة
-    │   └── components.css      البطاقات والأسئلة والأزرار والمراجعة
-    └── dev/
-        ├── QuestionPreviewPage.jsx        صفحة معاينة للمطوّر (/dev/questions)
-        └── QUESTION_COMPONENT_PREVIEW.js  نصوص مؤقتة للمعاينة فقط
-```
-
----
-
-## إزاي تضيف أو تعدّل سؤال
-
-كل المحتوى في ملف واحد: `src/data/surveyData.js`. مش محتاج تلمس أي component.
-
-```js
-{
-  number: 45,                      // رقم السؤال
-  type: 'single',                  // 'single' | 'multi' | 'ordering' | 'rating' | 'shortText' | 'longText'
-  prompt: 'نص السؤال',
-  instruction: 'اختار إجابة واحدة:',  // سطر الإرشاد (اختياري)
-  options: ['اختيار ١', 'اختيار ٢'],   // مطلوب في single / multi / ordering / rating
-  minSelections: 3,                // اختياري (multi)
-  maxSelections: 3,                // اختياري (multi)
-  scale: [                         // مطلوب في rating: مقياس التصنيف
-    { value: 'must', label: 'Must-have', description: 'شرح قصير' },
-  ],
-  required: true,                  // افتراضيًا true. false = السؤال اختياري
-}
-```
-
-| النوع | الشكل في الواجهة |
-| --- | --- |
-| `single` | اختيار واحد (Radio) |
-| `multi` | اختيار متعدد (Checkbox)، مع عدّاد وحد أقصى لو `maxSelections` |
-| `ordering` | ترتيب بأسهم فوق/تحت + تأكيد صريح قبل ما يتحسب إجابة |
-| `rating` | كل اختيار جنبه مقياس واحد (زي Must-have / Should-have / Could-have)، ودرجة واحدة بس لكل اختيار |
-| `shortText` | سطر واحد |
-| `longText` | مربع نص متعدد السطور |
-
-إجابة `rating` كائن شكله `{ [نص الاختيار]: قيمة الدرجة }`، مثلًا
-`{ 'AI Chatbot.': 'could' }`. لو السؤال `required`، لازم كل الاختيارات تاخد درجة.
-
-القسم فيه `groups`، وكل group ممكن يكون ليه عنوان (زي A–E في القسم الثالث)
-أو `title: null` لو مفيش عنوان فرعي.
-
----
-
-## ملاحظات
-
-- **المسودات (أجهزة مشتركة):** كل مستجيب ليه مسودة لوحده، مفتاحها مبني على اسمه
-  (`dermavision-survey:v2:draft:<الاسم>`)، ومفيش حفظ قبل ما الاسم يتكتب. مفيش
-  مسودة بتتحمّل لوحدها أبدًا: لو الجهاز فيه مسودة، بيظهر شريط بيقول باسم مين
-  ويطلب موافقة صريحة («كمّل المسودة» أو «تجاهل»). كده مستجيب جديد ما بياخدش
-  إجابات حد تاني.
-- **إمتى البيانات بتتمسح:** في حالتين بس: من «بدء استبيان جديد» في صفحة الترحيب
-  (بيأكد الأول ويقول بالظبط إيه اللي هيتمسح)، أو لما المستخدم يمسح بيانات
-  المتصفح. مسودة النسخة القديمة (مفتاح واحد للكل) بتتشال تلقائيًا أول ما التطبيق
-  يفتح، لأنها مش منسوبة لحد.
-- **سؤال الترتيب:** الترتيب المبدئي (زي ما هو مكتوب في محتوى الاستبيان) بيتعرض،
-  لكنه **مش إجابة**. السؤال ما بيتحسبش متجاوب غير لما المستخدم يدوس «أكّد الترتيب
-  ده» أو يحرّك أي خطوة بالأسهم. الإجابة المخزّنة دايمًا فيها كل الاختيارات
-  بترتيبها، ومينفعش تتخطى السؤال.
-- **الأسئلة الاختيارية:** الأسئلة المفتوحة اللي «مفيش حاجة أضيفها» إجابة كاملة
-  عليها متسجّلة `required: false` (Q5, Q14, Q29, Q41, Q42) وبتظهر بعلامة
-  «اختياري». باقي الأسئلة (كل أسئلة الاختيار + الأسئلة المفتوحة اللي بتطلب وصف
-  أو ترتيب أولويات: Q2, Q39, Q43, Q44) مطلوبة. لتغيير أي سؤال: عدّل `required`
-  في `surveyData.js` وبس.
-- **ملف المعاينة:** `src/dev/QUESTION_COMPONENT_PREVIEW.js` فيه نصوص مؤقتة
-  (مش أسئلة استبيان) بتظهر بس في وضع التطوير على `#/dev/questions`،
-  وبتتشال من نسخة الـbuild.
-- **الخط:** Cairo مضمّن محليًا (مش من CDN)، فالشكل ثابت بدون إنترنت.
-
----
-
-## إرسال الإجابات على Formspree
-
-الإرسال شغّال بالكود، بس محتاج عنوان فورم من عندك. مفيش أي عنوان أو مفتاح
-مكتوب جوه الكود: القيمة كلها بتيجي من متغير بيئة.
-
-### 1) اعمل الفورم
-
-1. افتح <https://formspree.io> واعمل حساب (الخطة المجانية كفاية).
-2. **+ New form**، وسمّيه مثلًا `DermaVision Survey`.
-3. من صفحة الـ**Integration** بتاعته هات الـendpoint، شكله:
-   `https://formspree.io/f/xxxxxxxx`.
-
-### 2) حط العنوان في المشروع
-
-```bash
-cp .env.example .env
-```
-
-وبعدها بدّل السطر جوه `.env`:
-
-```
-VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/xxxxxxxx
-```
-
-مهم: Vite بيحط قيمة المتغير جوه الـbuild وقت البناء، مش وقت التشغيل. يعني
-بعد أي تعديل في `.env` لازم:
+### 6. Build for production
 
 ```bash
 npm run build
 ```
 
-أو لو شغّال على `npm run dev`، وقّف السيرفر وشغّله تاني.
+The production build is generated in the `dist` directory.
 
-### 3) لو المتغير مش موجود
+To preview the production build locally:
 
-الزرار بيفضل مقفول، وفوقه رسالة بتقول إن `VITE_FORMSPREE_ENDPOINT` مش مضبوط.
-مفيش إرسال بيتبعت لمكان فاضي، ومفيش رسالة نجاح كدابة.
+```bash
+npm run preview
+```
 
-### 4) شكل اللي بيتبعت
+## 📧 Formspree Integration
 
-`POST` على الـendpoint بـ`Content-Type: application/json`، وجسم الطلب فيه:
+The website uses Formspree to receive survey submissions and send email notifications.
 
-| الحقل | معناه |
-| --- | --- |
-| `_subject` | عنوان إيميل الإشعار، فيه اسم المستجيب |
-| `survey` | عنوان الاستبيان |
-| `schemaVersion` | رقم إصدار شكل الطلب (دلوقتي `2`) |
-| `submittedAt` | وقت الإرسال (ISO) |
-| `respondentName` / `respondentRole` | الاسم والدور |
-| `questionCount` / `answeredCount` | 44 سؤال، وكام واحد اتجاوب |
-| `q<n>_question` | نص السؤال رقم n |
-| `q<n>` | إجابة السؤال رقم n |
+Each submission includes:
 
-- كل سؤال ليه حقلين، عشان أي حد يقرأ الردود يعرف الإجابة بتاعة أنهي سؤال من
-  غير ما يرجع للكود.
-- سؤال التصنيف (`q4`) بيتبعت كنص فيه التسع وظائف ودرجة كل واحدة، مثال:
-  `AI Chatbot. · Must-have | Symptom Questionnaire. · Could-have`.
-- الترتيب (`q6`) بيتبعت مرقّم: `١. ... | ٢. ...`.
-- الأسئلة الاختيارية اللي اتسابت فاضية بتتبعت فاضية (`""`)، مش بتتشال.
+- Respondent name and role.
+- Submission date and time.
+- Total number of questions and answered questions.
+- Question labels and submitted answers.
+- Survey schema version.
 
-### 5) إزاي تتأكد إن الردود بتوصل
+The Formspree endpoint is configured through the `VITE_FORMSPREE_ENDPOINT` environment variable.
 
-1. ابعت استبيان واحد كامل من المتصفح.
-2. في Formspree، تبويب **Submissions** لازم تلاقي الرد الجديد بكل الحقول.
-3. لو فعّلت **Email Notifications** في إعدادات الفورم، الإيميل بيوصلك على طول.
-4. من نفس التبويب تقدر تعمل **Export CSV** لكل الردود.
+For deployment, add this variable to the hosting platform's environment variables before building the project.
 
-### 6) الحالات اللي الواجهة بتعرضها
+**Important:** Email notifications must be enabled in the Formspree dashboard.
 
-| الحالة | اللي بيحصل |
-| --- | --- |
-| سؤال مطلوب ناقص | الزرار مقفول، ورسالة بتقول فاضل كام سؤال |
-| أثناء الإرسال | الزرار بيتقفل ويكتب «بيتبعت…»، ومهما دُس تاني مفيش طلب جديد |
-| نجاح (2xx) | «تم إرسال إجاباتك» + اسم المستجيب، والزرار بيختفي |
-| رفض من السيرفر (4xx/5xx) | رسالة حمرا بالكود، وزرار «جرّب الإرسال تاني» |
-| مشكلة شبكة أو timeout | رسالة بتقول اتأكد من الإنترنت، وزرار المحاولة تاني |
+## ☁️ Deployment
+
+The project is deployed using **Vercel** and connected to the GitHub repository.
+
+- **Live URL:** https://dermavision-team-survey.vercel.app/
+- **Repository:** https://github.com/Shahdasklany/dermavision-team-survey
+- **Production branch:** `main`
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+
+New commits pushed to the `main` branch trigger automatic deployments through Vercel.
+
+## 🔐 Environment Variables
+
+The `.env` file contains the local Formspree endpoint configuration and should not be committed to GitHub.
+
+The repository includes `.env.example` as a template.
+
+For Vercel deployment, configure:
+
+| Variable | Description |
+|---|---|
+| `VITE_FORMSPREE_ENDPOINT` | Formspree form endpoint |
+
+Note: Vite environment variables prefixed with `VITE_` are included in the client-side build. Do not store private API keys or sensitive secrets in them.
+
+## 🎓 Project Context
+
+DermaVision is an AI-powered mobile application focused on eczema assessment and monitoring.
+
+This survey website is an internal team coordination tool created to support discussion and alignment during the graduation project development process.
+
+---
+
+**Developed for the DermaVision Graduation Project Team.**
